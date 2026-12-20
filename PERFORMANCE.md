@@ -5,9 +5,9 @@
 - **URL / Route yang diaudit:** `http://localhost:4173/` (Halaman Utama / Direktori Pasien & Tenaga Medis)
 - **Perintah Build & Start:** `npm run build && npm run preview`
 - **Aksi Pengguna:** Memuat halaman awal (_initial page load_) tanpa interaksi tambahan.
-- **Commit Awal (Before):** `[715f78d ]`
-- **Commit Akhir (After):** `[2bda283]`
-- **Repository GitHub:** https://github.com/irohnurrohmah29/Day-40---Weekly-Project-Web-Performance-in-Front-End
+- **Commit Awal (Before):** `2bda283~1` _(parent commit sebelum optimasi code-splitting)_
+- **Commit Akhir (After):** `2bda283`
+- **Repository GitHub:** https://github.com
 - **Versi Browser:** Google Chrome 159.0.0.0 (Windows 10 x64)
 - **Profil Perangkat & Pengaturan Audit:** Lighthouse 13.6.0 | Mode: Navigation | Device: Mobile (Emulasi Moto G Power, 412×823) | Throttling: Simulated Throttling (Slow 4G, 4x CPU slowdown) | Kategori: Performance, Accessibility, SEO.
 
@@ -25,7 +25,7 @@ Berdasarkan hasil audit Lighthouse awal (khususnya bagian _Diagnostics / Opportu
 ### Perbaikan Kode yang Diterapkan
 
 - **File yang diubah:** `src/App.jsx`
-- **Link Commit / Diff:** `https://github.com[ISI_HASH_COMMIT_AKHIR]`
+- **Link Commit / Diff:** https://github.com
 - **Penjelasan Teknis:**
   Menerapkan **Route-Based Code Splitting** menggunakan `React.lazy()` dan `<Suspense>` pada rute-rute yang tidak langsung diakses saat _initial page load_ (`/login`, `/register`, dan `/user/:id`), sementara komponen rute utama (`Home`) tetap di-_import_ secara langsung agar langsung dirender tanpa jeda tambahan. Dengan pemecahan _chunk_ ini, browser hanya mengunduh dan mengeksekusi kode yang dibutuhkan oleh halaman beranda terlebih dahulu.
 
@@ -64,29 +64,29 @@ _(Catatan: Selain Core Web Vitals di atas, ukuran transfer bundle JS utama turun
 
 Seluruh laporan mentah hasil audit Lighthouse (format JSON) disimpan di dalam repository pada folder `/docs/lighthouse-reports/`:
 
-1. **Before Run 1:** `./docs/lighthouse-reports/before-1.json`
-2. **Before Run 2:** `./docs/lighthouse-reports/before-2.json`
-3. **Before Run 3:** `./docs/lighthouse-reports/before-3.json`
-4. **After Run 1:** `./docs/lighthouse-reports/after-1.json`
-5. **After Run 2:** `./docs/lighthouse-reports/after-2.json`
-6. **After Run 3:** `./docs/lighthouse-reports/after-3.json`
+1. **Before Run 1:** `./docs/lighthouse-reports/before1.json`
+2. **Before Run 2:** `./docs/lighthouse-reports/before2.json`
+3. **Before Run 3:** `./docs/lighthouse-reports/before3.json`
+4. **After Run 1:** `./docs/lighthouse-reports/after1.json`
+5. **After Run 2:** `./docs/lighthouse-reports/after2.json`
+6. **After Run 3:** `./docs/lighthouse-reports/after3.json`
 
 ### Langkah Reproduksi
 
 1. Clone repository ini:
    ```bash
-   git clone https://github.com/irohnurrohmah29/Day-40---Weekly-Project-Web-Performance-in-Front-End.git
+   git clone https://github.com
    ```
-2. Untuk menguji kondisi awal (_Before_), checkout ke commit awal:
+2. Untuk menguji kondisi awal (_Before_), checkout ke commit awal sebelum optimasi:
    ```bash
-   git checkout [ISI_HASH_COMMIT_AWAL]
+   git checkout 2bda283~1
    npm install
    npm run build && npm run preview
    ```
 3. Buka `http://localhost:4173/` menggunakan Google Chrome (disarankan mode Incognito tanpa ekstensi aktif), buka DevTools (`F12`) -> tab **Lighthouse**, pilih Mode: **Navigation**, Device: **Mobile**, centang kategori **Performance, Accessibility, SEO**, lalu jalankan **Analyze page load** sebanyak 3 kali.
-4. Untuk memverifikasi kondisi akhir (_After_), kembali ke branch `main` / commit akhir:
+4. Untuk memverifikasi kondisi akhir (_After_), checkout ke commit optimasi (`2bda283`) atau branch `main`:
    ```bash
-   git checkout main
+   git checkout 2bda283
    npm run build && npm run preview
    ```
    Ulangi langkah audit Lighthouse sebanyak 3 kali dan bandingkan nilai median LCP, CLS, dan TBT dengan tabel di atas.
